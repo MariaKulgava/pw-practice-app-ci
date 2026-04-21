@@ -35,3 +35,9 @@ test('parametrized method @smoke', async ({ page }) => {
     await pm.onDatepickerPage().selectCommonDatepickerDateFromToday(0)
     await pm.onDatepickerPage().selectDatepickerWithRangeFromToday(2, 4)
 })
+
+test.only('testing with argos ci', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
+    const pm = new PageManager(page)
+    await pm.navigateTo().formLayoutPage()
+    await pm.navigateTo().datepickerPage()
+})
