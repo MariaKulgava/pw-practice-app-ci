@@ -16,6 +16,15 @@ export default defineConfig<TestOptions>({
   // reporter: 'html',
   // reporter: 'list',
   reporter: [
+    process.env.CI ? ["dot"] : ["list"],
+    [
+      "@argos-ci/playwright/reporter",
+      {
+        // Upload to Argos on CI only.
+        uploadToArgos: !!process.env.CI,
+
+      },
+    ],
     ['json', { outputFile: 'test-results/test-results.json' }],
     ['junit', { outputFile: 'test-results/test-results.xml' }],
     // ['allure-playwright'],
@@ -30,6 +39,7 @@ export default defineConfig<TestOptions>({
         : 'http://localhost:4200/',
 
     trace: 'on-first-retry',
+    screenshot: "only-on-failure",
     // actionTimeout: 5000,
     // navigationTimeout: 5000,
     video: {
